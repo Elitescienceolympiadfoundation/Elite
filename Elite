@@ -1,0 +1,115 @@
+import { motion } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { GraduationCap, Trophy, BookOpen, Globe } from "lucide-react";
+
+export default function EliteOlympiadFoundation() {
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-200 p-4">
+      {/* Header */}
+      <motion.header
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="flex flex-col md:flex-row justify-between items-center mb-8"
+      >
+        <h1 className="text-3xl font-bold text-slate-800">Elite Olympiad Foundation</h1>
+        <nav className="space-x-4 mt-2 md:mt-0">
+          <a href="#about" className="text-slate-600 hover:text-slate-900">About</a>
+          <a href="#exams" className="text-slate-600 hover:text-slate-900">Olympiads</a>
+          <a href="#register" className="text-slate-600 hover:text-slate-900">Register</a>
+          <a href="#contact" className="text-slate-600 hover:text-slate-900">Contact</a>
+        </nav>
+      </motion.header>
+
+      {/* Hero Section */}
+      <motion.section
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        className="text-center py-10"
+      >
+        <h2 className="text-4xl font-extrabold text-slate-800 mb-4">
+          Empowering Young Scientific Minds
+        </h2>
+        <p className="text-slate-600 max-w-2xl mx-auto mb-6">
+          Elite Olympiad Foundation conducts national-level competitive exams to
+          identify, nurture, and reward academic excellence in Science,
+          Mathematics, and Logical Reasoning.
+        </p>
+        <Button className="rounded-2xl shadow-lg">Explore Olympiads</Button>
+      </motion.section>
+
+      {/* Features */}
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+        {[{
+          icon: GraduationCap,
+          title: "National Recognition",
+          desc: "Certified exams with nationwide participation."
+        }, {
+          icon: Trophy,
+          title: "Awards & Scholarships",
+          desc: "Exciting prizes and merit certificates."
+        }, {
+          icon: Globe,
+          title: "Global Standards",
+          desc: "Questions based on international olympiad patterns."
+        }].map((item, idx) => (
+          <motion.div
+            key={idx}
+            whileHover={{ scale: 1.05 }}
+          >
+            <Card className="rounded-2xl shadow-md">
+              <CardContent className="p-6 text-center">
+                <item.icon className="mx-auto mb-4 h-10 w-10" />
+                <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
+                <p className="text-slate-600">{item.desc}</p>
+              </CardContent>
+            </Card>
+          </motion.div>
+        ))}
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="mt-16">
+        <h3 className="text-2xl font-bold mb-4">About Us</h3>
+        <p className="text-slate-700 leading-relaxed">
+          Elite Olympiad Foundation is dedicated to promoting academic
+          excellence and competitive spirit among students from Classes 1 to
+          12. Our mission is to create a platform where young minds can showcase
+          their talent and develop problem-solving skills essential for future
+          success.
+        </p>
+      </section>
+
+      {/* Olympiads Section */}
+      <section id="exams" className="mt-16">
+        <h3 className="text-2xl font-bold mb-6">Our Olympiads</h3>
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          {["Science Olympiad", "Mathematics Olympiad", "Logical Reasoning Olympiad", "General Knowledge Olympiad"].map((exam, i) => (
+            <Card key={i} className="rounded-2xl shadow-sm">
+              <CardContent className="p-4 text-center">
+                <BookOpen className="mx-auto mb-2" />
+                <p className="font-medium">{exam}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Registration Section */}
+      <section id="register" className="mt-16 text-center">
+        <h3 className="text-2xl font-bold mb-4">Register Now</h3>
+        <p className="text-slate-600 mb-4">
+          Join thousands of students competing for excellence across India.
+        </p>
+        <Button className="rounded-2xl shadow-lg">Online Registration</Button>
+      </section>
+
+      {/* Footer */}
+      <footer id="contact" className="mt-20 text-center text-slate-600">
+        <p className="font-semibold">Elite Olympiad Foundation</p>
+        <p>Email: info@elitescienceolympiad.org | Phone: +91-XXXXXXXXXX</p>
+        <p className="text-sm mt-2">© 2025 Elite Olympiad Foundation. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
